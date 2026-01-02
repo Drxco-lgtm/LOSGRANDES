@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>VYPER TEAM | Professional Esports Organization</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FAVICON -->
+<link rel="icon" type="image/png" href="https://i.ibb.co/7xN5R9XG/VYPER-Logo-PNG.png">
+
+<!-- FUENTES -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+
+<!-- Iconos -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Librería de Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<style>
+:root{
+  --bg:#0a0416;
+  --bg-soft:#1a0b2e;
+  --card:#2a1854;
+  --purple:#8b3dff;
+  --purple-soft:rgba(139,61,255,.15);
+  --text:#ffffff;
+  --muted:#a0a0b8;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter', sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ====== ESTRELLAS PARPADEANTES DE FONDO ====== */
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -4; /* Detrás de todo */
+}
+
+.star {
+  position: absolute;
+  background-color: #fff;
+  border-radius: 50%;
+  animation: twinkle 4s infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+
+/* ====== ESTRELLAS FUGACES ====== */
+.shooting-stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3; /* Encima de las estrellas parpadeantes */
+}
+
+.shooting-star {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #fff, transparent);
+  animation: shoot 3s linear infinite;
+  opacity: 0;
+}
+
+.shooting-star::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 300px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.5), transparent);
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateX(-100px) translateY(0) rotate(-45deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100vw + 100px)) translateY(100vh) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+/* ====== EFECTO AURORA BOREALIS ====== */
+.aurora {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at center, rgba(139, 61, 255, 0.1) 0%, rgba(168, 85, 247, 0.05) 40%, transparent 70%);
+  animation: aurora-move 60s linear infinite;
+  z-index: -2;
+}
+
+@keyframes aurora-move {
+  0% { transform: rotate(0deg) scale(1.2); }
+  50% { transform: rotate(180deg) scale(1.5); }
+  100% { transform: rotate(360deg) scale(1.2); }
+}
+
+/* ====== DECORACIÓN DE FONDO (PATRÓN DE CUADRÍCULA) ====== */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(139, 61, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 61, 255, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: -1;
+}
+
+/* ================= DECORACIÓN DE FONDO (PARTÍCULAS) ================= */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.particle-circle, .particle-square {
+  position: absolute;
+  background: var(--purple);
+  opacity: 0;
+  animation: float-up 25s infinite linear;
+  box-shadow: 0 0 10px rgba(139, 61, 255, 0.5); /* Añadido un brillo sutil */
+}
+
+.particle-square {
+  animation: float-up-drift 30s infinite linear;
+}
+
+@keyframes float-up {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+}
+
+@keyframes float-up-drift {
+  0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-100vh) translateX(100px) rotate(360deg); opacity: 0; }
+}
+
+
+/* ================= GEOMETRIC SHAPES (Capa 1) ================= */
+.shapes {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.shape {
+  position: absolute;
+  background: linear-gradient(135deg, var(--purple), transparent);
+  opacity: 0.05;
+}
+
+.shape:nth-child(1) {
+  width: 400px;
+  height: 400px;
+  top: 20%;
+  left: 10%;
+  transform: rotate(45deg);
+  animation: rotate 30s linear infinite;
+}
+
+.shape:nth-child(2) {
+  width: 300px;
+  height: 300px;
+  bottom: 20%;
+  right: 15%;
+  transform: rotate(-30deg);
+  animation: rotate 35s linear infinite reverse;
+}
+
+.shape:nth-child(3) {
+  width: 350px;
+  height: 350px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(15deg);
+  animation: rotate 40s linear infinite;
+}
+
+/* ================= GEOMETRIC SHAPES (Capa 2 - Fondo) ================= */
+.shapes-bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.shape-bg {
+  position: absolute;
+  background: radial-gradient(circle, rgba(139, 61, 255, 0.1), transparent);
+  opacity: 0.4;
+}
+
+.shape-bg:nth-child(1) {
+  width: 600px;
+  height: 600px;
+  top: -10%;
+  right: -10%;
+  animation: rotate 80s linear infinite;
+}
+
+.shape-bg:nth-child(2) {
+  width: 800px;
+  height: 800px;
+  bottom: -20%;
+  left: -20%;
+  animation: rotate 100s linear infinite reverse;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ================= HEADER ================= */
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:76px;
+  background:rgba(10,4,22,.85);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 50px;
+  z-index:1000;
+  border-bottom: 1px solid rgba(139,61,255,0.2);
+}
+
+.logo{
+  display: flex;
+  align-items: center;
+  font-weight:800;
+  letter-spacing:2px;
+  color:var(--purple);
+}
+
+.header-logo {
+  height: 40px;
+  margin-right: 15px;
+}
+
+nav{
+  display:flex;
+  gap:32px;
+}
+
+nav a{
+  font-size:14px;
+  color:var(--muted);
+  cursor:pointer;
+  position:relative;
+  text-decoration:none;
+  transition:color 0.3s;
+}
+
+nav a.active{
+  color:var(--text);
+}
+
+nav a.active::after{
+  content:'';
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:100%;
+  height:2px;
+  background:var(--purple);
+}
+
+nav a::after{
+  content:'';
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:0;
+  height:2px;
+  background:var(--purple);
+  transition:.3s;
+}
+
+nav a:hover{
+  color:var(--text);
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.language-selector {
+  background-color: var(--bg-soft);
+  border: 1px solid var(--purple);
+  color: var(--text);
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.language-selector option {
+  background-color: var(--bg-soft);
+  color: var(--text);
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  color: var(--muted);
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: var(--purple);
+}
+
+.tag {
+  background: var(--purple);
+  color: var(--bg);
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tag:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(139, 61, 255, 0.5);
+}
+
+.burger{
+  display:none;
+  font-size:30px;
+  cursor:pointer;
+  color: var(--text);
+}
+
+/* ================= MENSAJE DE CONFETI ================= */
+#confetti-message {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--purple);
+  text-shadow: 0 0 20px rgba(139, 61, 255, 0.8);
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  animation: confetti-message-animation 2.5s ease-out forwards;
+}
+
+@keyframes confetti-message-animation {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* ================= MOBILE MENU ================= */
+.mobile{
+  position:fixed;
+  inset:0;
+  background:var(--bg);
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:32px;
+  z-index:2000;
+}
+
+.mobile a{
+  font-size:24px;
+  font-weight:600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* ================= SECTIONS ================= */
+section{
+  padding:120px 10vw;
+  position:relative;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= HERO ================= */
+.hero{
+  min-height:calc(100vh - 76px);
+  margin-top:76px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at 30% 20%, var(--purple-soft), transparent 50%),
+    radial-gradient(circle at 70% 80%, rgba(255,255,255,.03), transparent 50%),
+    linear-gradient(to bottom, #0a0416, #050508);
+}
+
+.hero h1{
+  font-size:78px;
+  font-weight:800;
+  max-width:900px;
+  animation:fadeUp 1s ease;
+}
+
+.hero p{
+  margin-top:30px;
+  font-size:18px;
+  color:var(--muted);
+  max-width:620px;
+  line-height:1.7;
+  animation:fadeUp 1.2s ease;
+  overflow-wrap: break-word;
+}
+
+.hero .btn{
+  margin-top:50px;
+  animation:fadeUp 1.4s ease;
+}
+
+/* ================= BUTTON ================= */
+.btn{
+  display:inline-block;
+  padding:18px 44px;
+  border:1px solid var(--purple);
+  color:var(--purple);
+  font-weight:600;
+  letter-spacing:1px;
+  transition:.25s;
+  text-decoration:none;
+}
+
+.btn:hover{
+  background:var(--purple);
+  color:#000;
+  box-shadow:0 0 40px rgba(139,61,255,.4);
+}
+
+/* ================= ABOUT ================= */
+.about{
+  background:var(--bg-soft);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:100px;
+}
+
+.about h2{
+  font-size:46px;
+}
+
+.about-logo {
+  max-width: 250px;
+  height: auto;
+  margin-top: 30px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about p{
+  color:var(--muted);
+  line-height:1.9;
+  font-size:16px;
+  overflow-wrap: break-word;
+}
+
+/* ================= DIVISIONS ================= */
+.divisions h2{
+  font-size:46px;
+  text-align: center;
+}
+
+.grid{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:40px;
+}
+
+.card{
+  background:linear-gradient(180deg, var(--card), #1a0b2e);
+  padding:50px 40px;
+  border:1px solid rgba(255,255,255,.05);
+  position:relative;
+  overflow:hidden;
+  transition:.35s;
+}
+
+.card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg, transparent, var(--purple-soft), transparent);
+  opacity:0;
+  transition:.35s;
+}
+
+.card:hover::before{
+  opacity:1;
+}
+
+.card:hover{
+  transform:translateY(-12px);
+  border-color:var(--purple);
+  box-shadow: 0 10px 30px rgba(139, 61, 255, 0.2);
+}
+
+.card h3{
+  font-size:24px;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.card span{
+  display:block;
+  margin-top:15px;
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.6;
+  overflow-wrap: break-word;
+}
+
+/* ================= STAFF ================= */
+.staff{
+  background:var(--bg-soft);
+}
+
+.staff h2{
+  font-size:46px;
+  text-align: center;
+}
+
+.staff .grid {
+  justify-items: center;
+}
+
+.staff-card-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 40% 30%;
+  display: block;
+  margin: 0 auto 20px auto;
+  border: 3px solid var(--purple);
+}
+
+/* ================= CREATORS ================= */
+.creators {
+  background:var(--bg);
+}
+
+.creators h2{
+  font-size:46px;
+  text-align: center;
+}
+
+.creators .grid {
+  justify-items: center;
+}
+
+.creators .card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.creators .card span {
+  flex-grow: 1;
+}
+
+.creator-card-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  margin: 0 auto 20px auto;
+  border: 3px solid var(--purple);
+}
+
+/* ESTILO ACTUALIZADO DEL BOTÓN */
+.creator-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--purple);
+  color: var(--purple);
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.creator-social-link i {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.creator-social-link:hover {
+  background: var(--purple);
+  color: var(--bg);
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px rgba(139, 61, 255, 0.4);
+}
+
+/* ================= NEWS ================= */
+.news {
+  background:var(--bg-soft);
+}
+
+.news h2{
+  font-size:46px;
+  text-align: center;
+}
+
+.news-grid-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.news-grid-link:hover .news-card {
+  transform: translateY(-12px);
+  border-color: var(--purple);
+  box-shadow: 0 10px 30px rgba(139, 61, 255, 0.2);
+}
+
+.news-card {
+  background:linear-gradient(180deg, var(--card), #1a0b2e);
+  border:1px solid rgba(255,255,255,.05);
+  border-radius:8px;
+  overflow:hidden;
+  transition:.35s;
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  cursor: pointer;
+}
+
+.news-card-image {
+  height:180px;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+}
+
+.news-card-image::after {
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  height:70px;
+  background:linear-gradient(to top, rgba(26,11,46,1), transparent);
+}
+
+.news-card-content {
+  padding:25px;
+  flex-grow:1;
+  display:flex;
+  flex-direction:column;
+}
+
+.news-card-title {
+  font-size:20px;
+  font-weight:600;
+  margin-bottom:15px;
+  color:var(--text);
+  overflow-wrap: break-word;
+}
+
+.news-card-description {
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.6;
+  margin-bottom:20px;
+  flex-grow:1;
+  overflow-wrap: break-word;
+}
+
+.news-card-date {
+  font-size:12px;
+  color:var(--purple);
+  font-weight:500;
+}
+
+.news-card-tag {
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:var(--purple);
+  color:var(--bg);
+  padding:5px 12px;
+  border-radius:4px;
+  font-size:12px;
+  font-weight:600;
+  text-transform:uppercase;
+}
+
+/* ================= MERCH ================= */
+.merch{
+  text-align:center;
+}
+
+.merch h2{
+  font-size:46px;
+}
+
+.merch .soon{
+  margin-top:60px;
+  font-size:36px;
+  color:var(--purple);
+  letter-spacing:4px;
+  animation:pulse 2s infinite;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#040406;
+  padding:100px 10vw;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:60px;
+}
+
+footer h4{
+  margin-bottom:18px;
+  font-size:16px;
+}
+
+footer a{
+  display:block;
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:10px;
+  text-decoration:none;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes pulse{
+  0%{opacity:.4;}
+  50%{opacity:1;}
+  100%{opacity:.4;}
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+  nav{display:none;}
+  .burger{display:block;}
+  .about{grid-template-columns:1fr;}
+  .hero h1{font-size:52px;}
+  .header-right { display: none; }
+  .hero {
+    min-height: calc(100vh - 76px);
+    margin-top: 76px;
+  }
+  section {
+    padding: 80px 5vw;
+  }
+  #confetti-message {
+    font-size: 2.5rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Estrellas Parpadeantes de Fondo -->
+<div class="stars-container" id="stars-container"></div>
+
+<!-- Estrellas Fugaces -->
+<div class="shooting-stars-container">
+  <div class="shooting-star" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+  <div class="shooting-star" style="top: 40%; left: 60%; animation-delay: 5s;"></div>
+  <div class="shooting-star" style="top: 60%; left: 30%; animation-delay: 10s;"></div>
+</div>
+
+<!-- Efecto Aurora Borealis -->
+<div class="aurora"></div>
+
+<!-- Decoración de fondo con partículas -->
+<div class="particles-container" id="particles-container"></div>
+
+<!-- Decoración de fondo con formas geométricas (Capa 2) -->
+<div class="shapes-bg">
+  <div class="shape-bg"></div>
+  <div class="shape-bg"></div>
+</div>
+
+<!-- Decoración de fondo con formas geométricas (Capa 1) -->
+<div class="shapes" id="shapes-parallax">
+  <div class="shape"></div>
+  <div class="shape"></div>
+  <div class="shape"></div>
+</div>
+
+<header>
+  <div class="logo">
+    <img src="https://i.ibb.co/7xN5R9XG/VYPER-Logo-PNG.png" alt="VYPER TEAM Logo" class="header-logo">
+    VYPER TEAM
+  </div>
+  <nav>
+    <a href="#hero" class="active" data-translate-key="nav_home">Inicio</a>
+    <a href="#about" data-translate-key="nav_about">Sobre</a>
+    <a href="#divisions" data-translate-key="nav_divisions">Divisiones</a>
+    <a href="#news" data-translate-key="nav_news">Noticias</a>
+    <a href="#creators" data-translate-key="nav_creators">Creadores</a>
+    <a href="#staff" data-translate-key="nav_staff">Staff</a>
+    <a href="#merch" data-translate-key="nav_merch">Merch</a>
+  </nav>
+  <div class="header-right">
+    <select class="language-selector" id="language-selector">
+      <option value="es" selected>Español</option>
+      <option value="en">English</option>
+      <option value="pt">Português</option>
+    </select>
+    <div class="social-icons">
+      <a href="https://discord.gg/vyper-team-963590130604572723" target="_blank"><i class="fab fa-discord"></i></a>
+      <a href="https://x.com/VYPERTEAM_X?t=sQiZnR1sIxndu0MYXT06YA&s=09" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://www.tiktok.com/@vyp.rey?_r=1&_t=ZS-91VvsT0ha5w" target="_blank"><i class="fab fa-tiktok"></i></a>
+      <a href="https://www.instagram.com/vyperteam.oficial?igsh=dGpyNnVseXZ6aWZy" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+    <div class="tag" id="vyper-tag">#VYPERTEAM</div>
+  </div>
+  <div class="burger" onclick="toggle()">☰</div>
+</header>
+
+<div class="mobile" id="mobile">
+  <a href="#hero" data-translate-key="nav_home">Inicio</a>
+  <a href="#about" data-translate-key="nav_about">Sobre</a>
+  <a href="#divisions" data-translate-key="nav_divisions">Divisiones</a>
+  <a href="#news" data-translate-key="nav_news">Noticias</a>
+  <a href="#creators" data-translate-key="nav_creators">Creadores</a>
+  <a href="#staff" data-translate-key="nav_staff">Staff</a>
+  <a href="#merch" data-translate-key="nav_merch">Merch</a>
+  <a href="https://sponsors-vyper-team.netlify.app/" target="_blank">Sponsors</a>
+  <a href="https://faq-vyper-team.netlify.app/" target="_blank">FAQ</a>
+  <a href="https://politica-de-privacidad-vyper-team.netlify.app/" target="_blank">Privacidad</a>
+  <a href="https://terminos-y-condiciones-vyper.netlify.app/" target="_blank">Términos</a>
+</div>
+
+<section class="hero" id="hero">
+  <h1 data-translate-key="hero_title">VYPER TEAM</h1>
+  <p data-translate-key="hero_description">
+    VYPER TEAM es una organización de esports enfocada en la excelencia competitiva,
+    el desarrollo estructurado de talento y la construcción de una marca sólida,
+    confiable y sostenible dentro del ecosistema global.
+  </p>
+  <a class="btn" href="https://discord.gg/vyper-team-963590130604572723" target="_blank" data-translate-key="hero_button">Únete a nuestro Discord</a>
+</section>
+
+<section class="about" id="about">
+  <div>
+    <h2 data-translate-key="about_title">Sobre VYPER TEAM</h2>
+    <img src="https://i.ibb.co/7xN5R9XG/VYPER-Logo-PNG.png" alt="VYPER TEAM Logo" class="about-logo">
+  </div>
+  <div>
+    <p data-translate-key="about_description">
+      Fundada con una visión clara, VYPER TEAM nace con el propósito de elevar el estándar
+      competitivo, profesional y organizacional dentro de los esports.
+      <br><br>
+      Nuestra filosofía se basa en disciplina, estructura, comunicación y crecimiento
+      a largo plazo, priorizando tanto el rendimiento competitivo como el bienestar
+      y desarrollo individual de cada integrante.
+      <br><br>
+      VYPER TEAM no es solo una organización, es una plataforma donde el talento,
+      la ambición y la profesionalización convergen.
+    </p>
+  </div>
+</section>
+
+<section class="divisions" id="divisions">
+  <h2 data-translate-key="divisions_title">Divisiones Competitivas</h2>
+  <div class="grid">
+    <div class="card">
+      <h3 data-translate-key="divisions_bloodstrike_title">BloodStrike</h3>
+      <span data-translate-key="divisions_bloodstrike_desc">
+        División activa y competitiva, participando en scrims,
+        ligas y torneos con enfoque en alto rendimiento.
+      </span>
+    </div>
+    <div class="card">
+      <h3 data-translate-key="divisions_valorant_title">Valorant</h3>
+      <span data-translate-key="divisions_valorant_desc">
+        División en proceso de desarrollo, enfocada en estructura,
+        scouting y proyección competitiva.
+      </span>
+    </div>
+    <div class="card">
+      <h3 data-translate-key="divisions_ml_title">Mobile Legends</h3>
+      <span data-translate-key="divisions_ml_desc">
+        Proyecto en expansión, orientado a la formación de roster
+        competitivo y presencia regional.
+      </span>
+    </div>
+    <div class="card">
+      <h3 data-translate-key="divisions_hok_title">Honor of Kings</h3>
+      <span data-translate-key="divisions_hok_desc">
+        División futura, enfocada en oportunidades dentro del
+        ecosistema mobile competitivo.
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <h2 data-translate-key="news_title">Noticias</h2>
+  <div class="grid">
+    <!-- Noticia de Valorant -->
+    <a href="https://forms.gle/b6iV7ZRKRL5nDHNw6" target="_blank" class="news-grid-link">
+      <div class="news-card">
+        <div class="news-card-image" style="background-image: url('https://i.ibb.co/DNVTb1J/BUSQUEDA-VALORANT.jpg');">
+          <div class="news-card-tag" data-translate-key="news_valorant_tag">Valorant</div>
+        </div>
+        <div class="news-card-content">
+          <h3 class="news-card-title" data-translate-key="news_valorant_title">Buscamos Jugadores de Valorant!</h3>
+          <p class="news-card-description" data-translate-key="news_valorant_desc">
+            Únete a nuestra creciente división de Valorant. Buscamos talentos con dedicación y capacidad de adaptación para formar parte de nuestro roster competitivo.
+          </p>
+          <div class="news-card-date" data-translate-key="news_date">1 de enero del 2026</div>
+        </div>
+      </div>
+    </a>
+    
+    <!-- Noticia de Mobile Legends -->
+    <a href="https://forms.gle/CDvSWHSfUWozF7J86" target="_blank" class="news-grid-link">
+      <div class="news-card">
+        <div class="news-card-image" style="background-image: url('https://i.ibb.co/ycMWfqXk/RECLUTAMIENTO-MOBILE-LEGENDS-1.jpg');">
+          <div class="news-card-tag" data-translate-key="news_ml_tag">Mobile Legends</div>
+        </div>
+        <div class="news-card-content">
+          <h3 class="news-card-title" data-translate-key="news_ml_title">Escuadrón de Mobile Legends!</h3>
+          <p class="news-card-description" data-translate-key="news_ml_desc">
+            Nuestra división de Mobile Legends está reclutando jugadores estratégicos. Si dominas el meta y buscas un equipo profesional, esta es tu oportunidad.
+          </p>
+          <div class="news-card-date" data-translate-key="news_date">1 de enero del 2026</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Noticia de BloodStrike -->
+    <a href="https://forms.gle/KExGd4SHR24PB79u5" target="_blank" class="news-grid-link">
+      <div class="news-card">
+        <div class="news-card-image" style="background-image: url('https://i.ibb.co/ynWBgB7J/RECLUTAMIENTO-BLOOD-STIKE-1.jpg');">
+          <div class="news-card-tag" data-translate-key="news_bloodstrike_tag">BloodStrike</div>
+        </div>
+        <div class="news-card-content">
+          <h3 class="news-card-title" data-translate-key="news_bloodstrike_title">Nuevos talentos en BloodStrike</h3>
+          <p class="news-card-description" data-translate-key="news_bloodstrike_desc">
+            Nuestro equipo de BloodStrike busca reforzarse. Reclutamos jugadores con experiencia en shooters tácticos y buena comunicación en equipo.
+          </p>
+          <div class="news-card-date" data-translate-key="news_date">1 de enero del 2026</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Noticia de Honor of Kings -->
+    <a href="https://forms.gle/aSvrkwSnpWNb5NeJ8" target="_blank" class="news-grid-link">
+      <div class="news-card">
+        <div class="news-card-image" style="background-image: url('https://i.ibb.co/Y4r1d3XR/RECLUTAMIENTO-HOK.jpg');">
+          <div class="news-card-tag" data-translate-key="news_hok_tag">Honor of Kings</div>
+        </div>
+        <div class="news-card-content">
+          <h3 class="news-card-title" data-translate-key="news_hok_title">Próximamente en Honor of Kings</h3>
+          <p class="news-card-description" data-translate-key="news_hok_desc">
+            Estamos formando nuestra división de Honor of Kings. Si eres un jugador competitivo buscando un equipo estructurado, no dudes en contactarnos.
+          </p>
+          <div class="news-card-date" data-translate-key="news_date">1 de enero del 2026</div>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Nueva sección de Creadores de Contenido -->
+<section class="creators" id="creators">
+  <h2 data-translate-key="creators_title">Creadores de Contenido</h2>
+  <div class="grid">
+    <!-- Tarjeta de Roy -->
+    <a href="https://www.tiktok.com/@vyp_roy30?_r=1&_t=ZS-92goK3A0cD9" target="_blank" class="news-grid-link">
+      <div class="card">
+        <img src="https://i.ibb.co/qFg9xH6F/IMG-20251227-WA0009.jpg" alt="Roy - Creador de Contenido" class="creator-card-image">
+        <h3 data-translate-key="creators_roy_name">Roy</h3>
+        <span data-translate-key="creators_roy_desc">
+          Creador de contenido especializado en gameplay y estrategias de juegos competitivos.
+        </span>
+        <div class="creator-social-link">
+          <i class="fab fa-tiktok"></i>
+          <span data-translate-key="creators_follow_tiktok">Seguir en TikTok</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Tarjeta de Diogenes -->
+    <a href="https://www.tiktok.com/@diogen3sbs?_r=1&_t=ZS-92go6HvkbnM" target="_blank" class="news-grid-link">
+      <div class="card">
+        <img src="https://i.ibb.co/m5MXd6z7/IMG-20251118-WA0024.jpg" alt="Diogenes - Creador de Contenido" class="creator-card-image">
+        <h3 data-translate-key="creators_diogenes_name">Diogenes</h3>
+        <span data-translate-key="creators_diogenes_desc">
+          Caster que realiza gameplay y sube noticias del juego.
+        </span>
+        <div class="creator-social-link">
+          <i class="fab fa-tiktok"></i>
+          <span data-translate-key="creators_follow_tiktok">Seguir en TikTok</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="staff" id="staff">
+  <h2 data-translate-key="staff_title">Liderazgo</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="https://i.ibb.co/7dq8BpXk/IMG-20251227-WA0011.jpg" alt="CEO de VYPER TEAM" class="staff-card-image">
+      <h3 data-translate-key="staff_ceo_title">Founder / CEO</h3>
+      <span data-translate-key="staff_ceo_desc">
+        El CEO de VYPER TEAM es Frank, conocido dentro de la comunidad como Rey.
+        Es el encargado de la dirección general y de la toma de decisiones estratégicas del proyecto.
+        Su liderazgo se fortalece gracias al trabajo conjunto con el staff, cuyo apoyo y compromiso son fundamentales para la organización, el desarrollo y el crecimiento continuo de VYPER TEAM.
+        Este trabajo colaborativo permite que VYPER TEAM se mantenga como una comunidad sólida, organizada y en constante evolución.
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="merch" id="merch">
+  <h2 data-translate-key="merch_title">Merchandising Oficial</h2>
+  <div class="soon" data-translate-key="merch_soon">PRÓXIMAMENTE</div>
+</section>
+
+<footer>
+  <div>
+    <h4 data-translate-key="footer_vyper">VYPER TEAM</h4>
+    <a href="https://discord.gg/vyper-team-963590130604572723" target="_blank" data-translate-key="footer_discord">Discord</a>
+    <a href="#" data-translate-key="footer_contact">Contacto</a>
+  </div>
+  <div>
+    <h4 data-translate-key="footer_legal">Legal</h4>
+    <a href="https://politica-de-privacidad-vyper-team.netlify.app/" target="_blank" data-translate-key="footer_privacy">Privacidad</a>
+    <a href="https://terminos-y-condiciones-vyper.netlify.app/" target="_blank" data-translate-key="footer_terms">Términos</a>
+  </div>
+  <div>
+    <h4 data-translate-key="footer_info">Información</h4>
+    <a href="https://faq-vyper-team.netlify.app/" target="_blank">FAQ</a>
+    <a href="https://sponsors-vyper-team.netlify.app/" target="_blank">Sponsors</a>
+  </div>
+</footer>
+
+<script>
+// ====== TRADUCCIONES (COMPLETO Y CORREGIDO) ======
+const translations = {
+  es: {
+    nav_home: "Inicio", nav_about: "Sobre", nav_divisions: "Divisiones", nav_news: "Noticias",
+    nav_creators: "Creadores", nav_staff: "Staff", nav_merch: "Merch",
+    hero_title: "VYPER TEAM", hero_button: "Únete a nuestro Discord",
+    hero_description: "VYPER TEAM es una organización de esports enfocada en la excelencia competitiva, el desarrollo estructurado de talento y la construcción de una marca sólida, confiable y sostenible dentro del ecosistema global.",
+    about_title: "Sobre VYPER TEAM",
+    about_description: "Fundada con una visión clara, VYPER TEAM nace con el propósito de elevar el estándar competitivo, profesional y organizacional dentro de los esports.<br><br>Nuestra filosofía se basa en disciplina, estructura, comunicación y crecimiento a largo plazo, priorizando tanto el rendimiento competitivo como el bienestar y desarrollo individual de cada integrante.<br><br>VYPER TEAM no es solo una organización, es una plataforma donde el talento, la ambición y la profesionalización convergen.",
+    divisions_title: "Divisiones Competitivas", divisions_bloodstrike_title: "BloodStrike", divisions_valorant_title: "Valorant", divisions_ml_title: "Mobile Legends", divisions_hok_title: "Honor of Kings",
+    divisions_bloodstrike_desc: "División activa y competitiva, participando en scrims, ligas y torneos con enfoque en alto rendimiento.",
+    divisions_valorant_desc: "División en proceso de desarrollo, enfocada en estructura, scouting y proyección competitiva.",
+    divisions_ml_desc: "Proyecto en expansión, orientado a la formación de roster competitivo y presencia regional.",
+    divisions_hok_desc: "División futura, enfocada en oportunidades dentro del ecosistema mobile competitivo.",
+    news_title: "Noticias", news_date: "1 de enero del 2026",
+    news_valorant_tag: "Valorant", news_valorant_title: "Buscamos Jugadores de Valorant!", news_valorant_desc: "Únete a nuestra creciente división de Valorant. Buscamos talentos con dedicación y capacidad de adaptación para formar parte de nuestro roster competitivo.",
+    news_ml_tag: "Mobile Legends", news_ml_title: "Escuadrón de Mobile Legends!", news_ml_desc: "Nuestra división de Mobile Legends está reclutando jugadores estratégicos. Si dominas el meta y buscas un equipo profesional, esta es tu oportunidad.",
+    news_bloodstrike_tag: "BloodStrike", news_bloodstrike_title: "Nuevos talentos en BloodStrike", news_bloodstrike_desc: "Nuestro equipo de BloodStrike busca reforzarse. Reclutamos jugadores con experiencia en shooters tácticos y buena comunicación en equipo.",
+    news_hok_tag: "Honor of Kings", news_hok_title: "Próximamente en Honor of Kings", news_hok_desc: "Estamos formando nuestra división de Honor of Kings. Si eres un jugador competitivo buscando un equipo estructurado, no dudes en contactarnos.",
+    creators_title: "Creadores de Contenido", creators_roy_name: "Roy", creators_diogenes_name: "Diogenes",
+    creators_roy_desc: "Creador de contenido especializado en gameplay y estrategias de juegos competitivos.",
+    creators_diogenes_desc: "Caster que realiza gameplay y sube noticias del juego.", creators_follow_tiktok: "Seguir en TikTok",
+    staff_title: "Liderazgo", staff_ceo_title: "Founder / CEO",
+    staff_ceo_desc: "El CEO de VYPER TEAM es Frank, conocido dentro de la comunidad como Rey.<br><br>Es el encargado de la dirección general y de la toma de decisiones estratégicas del proyecto. Su liderazgo se fortalece gracias al trabajo conjunto con el staff, cuyo apoyo y compromiso son fundamentales para la organización, el desarrollo y el crecimiento continuo de VYPER TEAM.<br><br>Este trabajo colaborativo permite que VYPER TEAM se mantenga como una comunidad sólida, organizada y en constante evolución.",
+    merch_title: "Merchandising Oficial", merch_soon: "PRÓXIMAMENTE",
+    footer_vyper: "VYPER TEAM", footer_discord: "Discord", footer_contact: "Contacto", footer_legal: "Legal", footer_privacy: "Privacidad", footer_terms: "Términos", footer_info: "Información"
+  },
+  en: {
+    nav_home: "Home", nav_about: "About", nav_divisions: "Divisions", nav_news: "News", nav_creators: "Creators", nav_staff: "Staff", nav_merch: "Merch",
+    hero_title: "VYPER TEAM", hero_button: "Join our Discord",
+    hero_description: "VYPER TEAM is an esports organization focused on competitive excellence, structured talent development, and building a solid, reliable, and sustainable brand within the global ecosystem.",
+    about_title: "About VYPER TEAM", about_description: "Founded with a clear vision, VYPER TEAM was created to raise the competitive, professional, and organizational standard within esports.<br><br>Our philosophy is based on discipline, structure, communication, and long-term growth, prioritizing both competitive performance and the well-being and individual development of each member.<br><br>VYPER TEAM is not just an organization, it's a platform where talent, ambition, and professionalization converge.",
+    divisions_title: "Competitive Divisions", divisions_bloodstrike_title: "BloodStrike", divisions_valorant_title: "Valorant", divisions_ml_title: "Mobile Legends", divisions_hok_title: "Honor of Kings",
+    divisions_bloodstrike_desc: "Active and competitive division, participating in scrims, leagues, and tournaments with a focus on high performance.",
+    divisions_valorant_desc: "Division in development, focused on structure, scouting, and competitive projection.",
+    divisions_ml_desc: "Expanding project, aimed at forming a competitive roster and regional presence.",
+    divisions_hok_desc: "Future division, focused on opportunities within the competitive mobile ecosystem.",
+    news_title: "News", news_date: "January 1, 2026",
+    news_valorant_tag: "Valorant", news_valorant_title: "Looking for Valorant Players!", news_valorant_desc: "Join our growing Valorant division. We're looking for talents with dedication and adaptability to be part of our competitive roster.",
+    news_ml_tag: "Mobile Legends", news_ml_title: "Mobile Legends Squad!", news_ml_desc: "Our Mobile Legends division is recruiting strategic players. If you master the meta and are looking for a professional team, this is your opportunity.",
+    news_bloodstrike_tag: "BloodStrike", news_bloodstrike_title: "New talents in BloodStrike", news_bloodstrike_desc: "Our BloodStrike team is looking to reinforce. We're recruiting players with experience in tactical shooters and good team communication.",
+    news_hok_tag: "Honor of Kings", news_hok_title: "Coming soon in Honor of Kings", news_hok_desc: "We are forming our Honor of Kings division. If you are a competitive player looking for a structured team, don't hesitate to contact us.",
+    creators_title: "Content Creators", creators_roy_name: "Roy", creators_diogenes_name: "Diogenes",
+    creators_roy_desc: "Content creator specializing in gameplay and competitive game strategies.",
+    creators_diogenes_desc: "Caster who creates gameplay and uploads game news.", creators_follow_tiktok: "Follow on TikTok",
+    staff_title: "Leadership", staff_ceo_title: "Founder / CEO",
+    staff_ceo_desc: "The CEO of VYPER TEAM is Frank, known within the community as Rey.<br><br>He is in charge of the general management and strategic decision-making of the project. His leadership is strengthened through joint work with the staff, whose support and commitment are fundamental for the organization, development, and continuous growth of VYPER TEAM.<br><br>This collaborative work allows VYPER TEAM to remain a solid, organized, and constantly evolving community.",
+    merch_title: "Official Merchandising", merch_soon: "COMING SOON",
+    footer_vyper: "VYPER TEAM", footer_discord: "Discord", footer_contact: "Contact", footer_legal: "Legal", footer_privacy: "Privacy", footer_terms: "Terms", footer_info: "Information"
+  },
+  pt: {
+    nav_home: "Início", nav_about: "Sobre", nav_divisions: "Divisões", nav_news: "Notícias", nav_creators: "Criadores", nav_staff: "Equipe", nav_merch: "Merch",
+    hero_title: "VYPER TEAM", hero_button: "Junte-se ao nosso Discord",
+    hero_description: "A VYPER TEAM é uma organização de esports focada na excelência competitiva, no desenvolvimento estruturado de talentos e na construção de uma marca sólida, confiável e sustentável dentro do ecossistema global.",
+    about_title: "Sobre a VYPER TEAM", about_description: "Fundada com uma visão clara, a VYPER TEAM nasce com o propósito de elevar o padrão competitivo, profissional e organizacional dentro dos esports.<br><br>Nossa filosofia baseia-se em disciplina, estrutura, comunicação e crescimento a longo prazo, priorizando tanto o desempenho competitivo quanto o bem-estar e desenvolvimento individual de cada integrante.<br><br>A VYPER TEAM não é apenas uma organização, é uma plataforma onde talento, ambição e profissionalismo convergem.",
+    divisions_title: "Divisões Competitivas", divisions_bloodstrike_title: "BloodStrike", divisions_valorant_title: "Valorant", divisions_ml_title: "Mobile Legends", divisions_hok_title: "Honor of Kings",
+    divisions_bloodstrike_desc: "Divisão ativa e competitiva, participando de scrims, ligas e torneios com foco em alto desempenho.",
+    divisions_valorant_desc: "Divisão em desenvolvimento, focada em estrutura, scouting e projeção competitiva.",
+    divisions_ml_desc: "Projeto em expansão, orientado à formação de roster competitivo e presença regional.",
+    divisions_hok_desc: "Divisão futura, focada em oportunidades dentro do ecossistema mobile competitivo.",
+    news_title: "Notícias", news_date: "1 de janeiro de 2026",
+    news_valorant_tag: "Valorant", news_valorant_title: "Procurando Jogadores de Valorant!", news_valorant_desc: "Junte-se à nossa crescente divisão de Valorant. Estamos procurando talentos com dedicação e capacidade de adaptação para fazer parte do nosso roster competitivo.",
+    news_ml_tag: "Mobile Legends", news_ml_title: "Esquadrão de Mobile Legends!", news_ml_desc: "Nossa divisão de Mobile Legends está recrutando jogadores estratégicos. Se você domina o meta e procura uma equipe profissional, esta é a sua oportunidade.",
+    news_bloodstrike_tag: "BloodStrike", news_bloodstrike_title: "Novos talentos em BloodStrike", news_bloodstrike_desc: "Nossa equipe de BloodStrike está procurando se reforçar. Estamos recrutando jogadores com experiência em shooters táticos e boa comunicação em equipe.",
+    news_hok_tag: "Honor of Kings", news_hok_title: "Em breve em Honor of Kings", news_hok_desc: "Estamos formando nossa divisão de Honor of Kings. Se você é um jogador competitivo procurando uma equipe estruturada, não hesite em nos contatar.",
+    creators_title: "Criadores de Conteúdo", creators_roy_name: "Roy", creators_diogenes_name: "Diogenes",
+    creators_roy_desc: "Criador de conteúdo especializado em gameplay e estratégias de jogos competitivos.",
+    creators_diogenes_desc: "Caster que faz gameplay e posta notícias sobre o jogo.", creators_follow_tiktok: "Seguir no TikTok",
+    staff_title: "Liderança", staff_ceo_title: "Fundador / CEO",
+    staff_ceo_desc: "O CEO da VYPER TEAM é Frank, conhecido na comunidade como Rey.<br><br>Ele é responsável pela gestão geral e tomada de decisões estratégicas do projeto. Sua liderança é fortalecida pelo trabalho conjunto com a staff, cujo apoio e compromisso são fundamentais para a organização, o desenvolvimento e o crescimento contínuo da VYPER TEAM.<br><br>Este trabalho colaborativo permite que a VYPER TEAM se mantenha como uma comunidade sólida, organizada e em constante evolução.",
+    merch_title: "Merchandising Oficial", merch_soon: "EM BREVE",
+    footer_vyper: "VYPER TEAM", footer_discord: "Discord", footer_contact: "Contato", footer_legal: "Legal", footer_privacy: "Privacidade", footer_terms: "Termos", footer_info: "Informações"
+  }
+};
+
+// Función para aplicar las traducciones
+function translatePage(lang) {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-translate-key]').forEach(element => {
+    const key = element.getAttribute('data-translate-key');
+    if (translations[lang] && translations[lang][key]) {
+      element.innerHTML = translations[lang][key];
+    }
+  });
+}
+
+// Event Listener para el selector de idioma
+document.getElementById('language-selector').addEventListener('change', (event) => {
+  translatePage(event.target.value);
+});
+
+// Función para el menú móvil
+function toggle(){
+  const m=document.getElementById('mobile');
+  m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+}
+
+// ====== NAVEGACIÓN Y SCROLL SUAVE (CORREGIDO) ======
+function setupSmoothScroll() {
+  const header = document.querySelector('header');
+  const headerHeight = header.offsetHeight;
+
+  // Función para hacer scroll suave a una sección
+  function scrollToSection(targetId) {
+    const targetSection = document.querySelector(targetId);
+    if (targetSection) {
+      const elementPosition = targetSection.offsetTop;
+      const offsetPosition = elementPosition - headerHeight;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+  }
+
+  // Aplicar a los enlaces de navegación del escritorio
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault(); // Prevenir el salto instantáneo por defecto
+      const targetId = this.getAttribute('href');
+      scrollToSection(targetId);
+
+      // Actualizar la clase activa
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Aplicar a los enlaces del menú móvil
+  document.querySelectorAll('.mobile a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      
+      // Solo hacer scroll si el enlace es a una sección de la página actual
+      if (targetId.startsWith('#')) {
+        scrollToSection(targetId);
+        // Cerrar el menú móvil después de hacer clic
+        toggle();
+      }
+    });
+  });
+}
+
+// ====== EFECTO DE CONFETI Y MENSAJE ======
+const vyperTag = document.getElementById('vyper-tag');
+
+function triggerConfetti() {
+  const count = 200;
+  const defaults = {
+    origin: { y: 0.7 },
+    colors: ['#8b3dff', '#a855f7', '#c084fc', '#e9d5ff', '#ffffff']
+  };
+
+  function fire(particleRatio, opts) {
+    confetti(Object.assign({}, defaults, opts, {
+      particleCount: Math.floor(count * particleRatio)
+    }));
+  }
+
+  fire(0.25, { spread: 26, startVelocity: 55 });
+  fire(0.2, { spread: 60 });
+  fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+  fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+  fire(0.1, { spread: 120, startVelocity: 45 });
+}
+
+function showMessage() {
+  const message = document.createElement('div');
+  message.id = 'confetti-message';
+  message.textContent = '¡Viva VYPER TEAM!';
+  document.body.appendChild(message);
+  
+  setTimeout(() => {
+    message.remove();
+  }, 2500);
+}
+
+if (vyperTag) {
+  vyperTag.addEventListener('click', () => {
+    triggerConfetti();
+    showMessage();
+  });
+}
+
+// ====== ANIMACIONES AL HACER SCROLL ======
+const observerOptions = {
+  root: null,
+  rootMargin: '0px',
+  threshold: 0.1
+};
+
+const observer = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('section').forEach(section => {
+  observer.observe(section);
+});
+
+// ====== GENERAR MUCHÍSIMAS PARTÍCULAS (CÍRCULOS Y CUADRADOS) ======
+const particlesContainer = document.getElementById('particles-container');
+const particleCount = 120;
+const colors = ['#8b3dff', '#a855f7', '#c084fc', '#e9d5ff'];
+
+for (let i = 0; i < particleCount; i++) {
+  const particle = document.createElement('div');
+  const isCircle = Math.random() > 0.5;
+  particle.className = isCircle ? 'particle-circle' : 'particle-square';
+  const size = Math.random() * 8 + 2; 
+  particle.style.width = `${size}px`;
+  particle.style.height = `${size}px`;
+  if (!isCircle) { particle.style.borderRadius = '2px'; }
+  particle.style.left = `${Math.random() * 100}%`;
+  particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+  particle.style.animationDelay = `${Math.random() * 30}s`;
+  particle.style.animationDuration = `${Math.random() * 20 + 20}s`;
+  particlesContainer.appendChild(particle);
+}
+
+// ====== GENERAR ESTRELLAS PARPADEANTES ======
+const starsContainer = document.getElementById('stars-container');
+const starCount = 100;
+
+for (let i = 0; i < starCount; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  const size = Math.random() * 2 + 1;
+  star.style.width = `${size}px`;
+  star.style.height = `${size}px`;
+  star.style.top = `${Math.random() * 100}%`;
+  star.style.left = `${Math.random() * 100}%`;
+  star.style.animationDelay = `${Math.random() * 5}s`;
+  starsContainer.appendChild(star);
+}
+
+
+// ====== EFECTO PARALLAX AL HACER SCROLL ======
+window.addEventListener('scroll', () => {
+  const scrolled = window.pageYOffset;
+  const parallaxElements = [
+    { element: document.querySelector('.aurora'), speed: 0.5 },
+    { element: document.querySelector('.shapes-bg'), speed: 0.7 },
+    { element: document.querySelector('#shapes-parallax'), speed: 0.9 },
+    { element: document.querySelector('.particles-container'), speed: 1.2 },
+    { element: document.querySelector('.stars-container'), speed: 0.4 }
+  ];
+
+  parallaxElements.forEach(({ element, speed }) => {
+    if (element) {
+      const yPos = -(scrolled * speed);
+      element.style.transform = `translateY(${yPos}px)`;
+    }
+  });
+});
+
+// Inicializar la navegación suave cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', setupSmoothScroll);
+
+</script>
+
+</body>
+</html>
